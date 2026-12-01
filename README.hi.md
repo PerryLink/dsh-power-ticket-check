@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-ticket-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-power-ticket-check-hero-en-light.webp" width="100%" alt="dsh-power-ticket-check: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर एक कार्य-टिकट जिसमें ऊर्ध्वाधर समय-रेखा है (जारी 2026-03-14 16:00 → अनुमति 2026-03-15 08:30 → समापन 2026-03-15 17:00), पाँच सुरक्षा उपायों में साइन बोर्ड और बैरियर अनुपस्थित, PT-006 error और PT-007 warn पंक्तियाँ, PT-003 बिना अंतर के चली, तथा PT-001/002/005 skipped क्योंकि संस्था की सूचियाँ खाली आती हैं; रिपोर्ट पट्टी में 2 अंतर और 5 skipped, निर्णय समीक्षक के पास">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-light.webp" width="100%" alt="dsh-power-ticket-check: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर एक कार्य-टिकट जिसमें ऊर्ध्वाधर समय-रेखा है (जारी 2026-03-14 16:00 → अनुमति 2026-03-15 08:30 → समापन 2026-03-15 17:00), पाँच सुरक्षा उपायों में साइन बोर्ड और बैरियर अनुपस्थित, PT-006 error और PT-007 warn पंक्तियाँ, PT-003 बिना अंतर के चली, तथा PT-001/002/005 skipped क्योंकि संस्था की सूचियाँ खाली आती हैं; रिपोर्ट पट्टी में 2 अंतर और 5 skipped, निर्णय समीक्षक के पास">
 </picture>
 
 # dsh-power-ticket-check
@@ -47,11 +47,11 @@ dsh plugin --profile <name> add dsh-power-ticket-check
 - **आपको क्या मिलता है**: «कौन-सा कॉलम, क्या छूटा, कैसे पूरा करें» की सूची; हर वह जाँच जो नहीं चल सकी, `skipped` में कारण के साथ आती है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-ticket-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="dsh-power-ticket-check की संरचना: एक कार्य-टिकट तीन साक्ष्य-पट्टियों में विभाजित — संस्था की सूचियाँ, समय-क्रम (जारी → अनुमति → समापन, विस्तार वैकल्पिक) और पाठ (उपाय तथा औपचारिकता शब्द); सात नियम वहीं चिह्नित हैं जहाँ वे पढ़ते हैं। दो चैनल बाहर जाते हैं — issues[] गंभीरता के साथ और skipped[] कारण के साथ — और समीक्षक तक पहुँचते हैं; दाईं ओर प्रभाव-स्तर GB 26860—2011 के अध्याय के अनुसार गंभीरता की सीमा तय करता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="dsh-power-ticket-check की संरचना: एक कार्य-टिकट तीन साक्ष्य-पट्टियों में विभाजित — संस्था की सूचियाँ, समय-क्रम (जारी → अनुमति → समापन, विस्तार वैकल्पिक) और पाठ (उपाय तथा औपचारिकता शब्द); सात नियम वहीं चिह्नित हैं जहाँ वे पढ़ते हैं। दो चैनल बाहर जाते हैं — issues[] गंभीरता के साथ और skipped[] कारण के साथ — और समीक्षक तक पहुँचते हैं; दाईं ओर प्रभाव-स्तर GB 26860—2011 के अध्याय के अनुसार गंभीरता की सीमा तय करता है">
 </picture>
 
-![dsh-power-ticket-check का असली टर्मिनल रन](docs/assets/dsh-power-ticket-check-demo.gif)
+![dsh-power-ticket-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

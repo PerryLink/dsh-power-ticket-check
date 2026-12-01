@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-ticket-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-power-ticket-check-hero-zh-light.webp" width="100%" alt="dsh-power-ticket-check 配图：左列是插件名与价值句；右侧是一张工作票——签发 2026-03-14 16:00 → 许可 2026-03-15 08:30 → 终结 2026-03-15 17:00 的竖向时间轴、五项安全技术措施中缺悬挂标示牌与装设遮栏、PT-006 error 与 PT-007 warn 两行结果、PT-003 已执行未见差异与 PT-001/002/005 清单为空一并计入 skipped；底部报告行：2 条差异、5 条 skipped，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-zh-light.webp" width="100%" alt="dsh-power-ticket-check 配图：左列是插件名与价值句；右侧是一张工作票——签发 2026-03-14 16:00 → 许可 2026-03-15 08:30 → 终结 2026-03-15 17:00 的竖向时间轴、五项安全技术措施中缺悬挂标示牌与装设遮栏、PT-006 error 与 PT-007 warn 两行结果、PT-003 已执行未见差异与 PT-001/002/005 清单为空一并计入 skipped；底部报告行：2 条差异、5 条 skipped，结论留给审核人">
 </picture>
 
 # dsh-power-ticket-check
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-power-ticket-check
 
 ## 它是什么
 
-![dsh-power-ticket-check 真实终端运行](docs/assets/dsh-power-ticket-check-demo.gif)
+![dsh-power-ticket-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -53,8 +53,8 @@ dsh plugin --profile <name> add dsh-power-ticket-check
 - **它交什么**：一份「哪一栏、差什么、怎么补」的清单；没能执行的检查逐条列入 `skipped` 并写明原因。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-ticket-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="dsh-power-ticket-check 结构图：一份工作票拆成清单、时间轴与文本三层证据带，七条规则（PT-001..PT-007）逐层读取；差异进 issues[]，未执行或未发现差异进 skipped[]，两条通道汇到审核人；右侧效力层级尺按 GB 26860—2011 的章节效力封顶严重级">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="dsh-power-ticket-check 结构图：一份工作票拆成清单、时间轴与文本三层证据带，七条规则（PT-001..PT-007）逐层读取；差异进 issues[]，未执行或未发现差异进 skipped[]，两条通道汇到审核人；右侧效力层级尺按 GB 26860—2011 的章节效力封顶严重级">
 </picture>
 
 ## 三步上手

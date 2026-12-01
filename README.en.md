@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-ticket-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-power-ticket-check-hero-en-light.webp" width="100%" alt="dsh-power-ticket-check: the plugin name and value lines on the left; on the right a work ticket with a vertical timeline (issued 2026-03-14 16:00 → permit 2026-03-15 08:30 → finish 2026-03-15 17:00), five safety measures with sign board and barrier missing, the PT-006 error and PT-007 warn rows, PT-003 running clean, and PT-001/002/005 skipping because the institution lists ship empty; the report strip reads 2 issues and 5 skipped, the verdict stays human">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-light.webp" width="100%" alt="dsh-power-ticket-check: the plugin name and value lines on the left; on the right a work ticket with a vertical timeline (issued 2026-03-14 16:00 → permit 2026-03-15 08:30 → finish 2026-03-15 17:00), five safety measures with sign board and barrier missing, the PT-006 error and PT-007 warn rows, PT-003 running clean, and PT-001/002/005 skipping because the institution lists ship empty; the report strip reads 2 issues and 5 skipped, the verdict stays human">
 </picture>
 
 # dsh-power-ticket-check
@@ -49,8 +49,8 @@ Checks that could not run are listed in `skipped` with their reason rather than 
 - **What you get back**: a list of "which column, what is missing, how to fix it"; every check that could not run is listed in `skipped` with its reason.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-ticket-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="dsh-power-ticket-check structure: one work ticket dissected into three evidence bands — institution lists, chronology (issue → permit → finish, extension optional), and text (measure terms, permit terms); the seven rules are tagged where they read. Two channels leave the board — issues[] with severity and skipped[] with a reason — and reach the reviewer; a force scale on the right caps severity by the force of the GB 26860—2011 chapter">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="dsh-power-ticket-check structure: one work ticket dissected into three evidence bands — institution lists, chronology (issue → permit → finish, extension optional), and text (measure terms, permit terms); the seven rules are tagged where they read. Two channels leave the board — issues[] with severity and skipped[] with a reason — and reach the reviewer; a force scale on the right caps severity by the force of the GB 26860—2011 chapter">
 </picture>
 
 ## Three-step setup
@@ -121,7 +121,7 @@ Search for the "Safety Compliance Suite" pack in WorkBuddy / Coze (this check is
 
 ### Examples
 
-![dsh-power-ticket-check: real terminal run](docs/assets/dsh-power-ticket-check-demo.gif)
+![dsh-power-ticket-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

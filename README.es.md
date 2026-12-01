@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-ticket-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-power-ticket-check-hero-en-light.webp" width="100%" alt="dsh-power-ticket-check: a la izquierda el nombre del plugin y sus frases de valor; a la derecha un permiso de trabajo con una línea de tiempo vertical (emisión 2026-03-14 16:00 → autorización 2026-03-15 08:30 → cierre 2026-03-15 17:00), cinco medidas de seguridad con la placa de señalización y la barrera ausentes, las filas PT-006 error y PT-007 warn, PT-003 ejecutada sin diferencias, y PT-001/002/005 en skipped porque las listas de la institución vienen vacías; la franja del informe indica 2 diferencias y 5 en skipped, el veredicto queda en el revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-light.webp" width="100%" alt="dsh-power-ticket-check: a la izquierda el nombre del plugin y sus frases de valor; a la derecha un permiso de trabajo con una línea de tiempo vertical (emisión 2026-03-14 16:00 → autorización 2026-03-15 08:30 → cierre 2026-03-15 17:00), cinco medidas de seguridad con la placa de señalización y la barrera ausentes, las filas PT-006 error y PT-007 warn, PT-003 ejecutada sin diferencias, y PT-001/002/005 en skipped porque las listas de la institución vienen vacías; la franja del informe indica 2 diferencias y 5 en skipped, el veredicto queda en el revisor">
 </picture>
 
 # dsh-power-ticket-check
@@ -47,11 +47,11 @@ Las comprobaciones que no pudieron ejecutarse se listan en `skipped` con su moti
 - **Qué recibe**: una lista de «qué columna, qué falta, cómo completarlo»; cada comprobación que no pudo ejecutarse aparece en `skipped` con su motivo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-ticket-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-power-ticket-check: un permiso de trabajo dividido en tres franjas de evidencia — listas de la institución, cronología (emisión → autorización → cierre, prórroga opcional) y texto (términos de medidas y de trámites); las siete reglas se etiquetan donde leen. Dos canales salen del tablero — issues[] con gravedad y skipped[] con motivo — y llegan al revisor; una escala de vigencia a la derecha limita la gravedad según el capítulo de GB 26860—2011">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-power-ticket-check: un permiso de trabajo dividido en tres franjas de evidencia — listas de la institución, cronología (emisión → autorización → cierre, prórroga opcional) y texto (términos de medidas y de trámites); las siete reglas se etiquetan donde leen. Dos canales salen del tablero — issues[] con gravedad y skipped[] con motivo — y llegan al revisor; una escala de vigencia a la derecha limita la gravedad según el capítulo de GB 26860—2011">
 </picture>
 
-![dsh-power-ticket-check: ejecución real de terminal](docs/assets/dsh-power-ticket-check-demo.gif)
+![dsh-power-ticket-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 
