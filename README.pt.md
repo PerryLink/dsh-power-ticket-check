@@ -11,7 +11,7 @@
 
 Um plugin de verificação baseado em dados para o DeepSeek Harness: lê uma **permissão de trabalho elétrico** (um mapa plano dos nomes das colunas do formulário para os respetivos valores, mais os papéis de pessoal nele indicados), aplica o pacote de regras versionado que traz (PT-001..PT-007) e verifica a completude e a ordem temporal emissão → autorização → encerramento. Lista apenas as diferenças que consegue apontar dentro do material — nunca um veredicto de conformidade, nunca uma conclusão de responsabilidade.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
