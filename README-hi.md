@@ -63,7 +63,7 @@ dsh plugin --profile <name> add dsh-power-ticket-check
    ```sh
    # git चैनल (नवीनतम main; git+https://github.com/PerryLink/dsh-power-ticket-check.git के बराबर)
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # npm चैनल (प्रकाशित संस्करण; अभी 0.2.12)
+   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.13 (2026-12-14 तक); स्थानीय संस्करण 0.2.19 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
    dsh plugin --profile <name> add dsh-power-ticket-check
    # tarball चैनल: इस रिपॉज़िटरी में pnpm pack के बाद
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz

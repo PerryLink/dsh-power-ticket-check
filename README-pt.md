@@ -63,7 +63,7 @@ As verificações que não puderam ser executadas são listadas em `skipped` com
    ```sh
    # canal git (última main; equivale a git+https://github.com/PerryLink/dsh-power-ticket-check.git)
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # canal npm (versões publicadas; atualmente 0.2.12)
+   # canal npm (atraso de publicação no npm: latest do registry=0.2.13 (em 2026-12-14); a versão local 0.2.19 está publicada como GitHub Release, pendente da recuperação do canal npm)
    dsh plugin --profile <name> add dsh-power-ticket-check
    # canal tarball: pnpm pack neste repositório e depois
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz

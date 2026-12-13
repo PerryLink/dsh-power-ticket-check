@@ -59,7 +59,7 @@ Checks that could not run are listed in `skipped` with their reason rather than 
    ```sh
    # git channel (latest main; equivalent to git+https://github.com/PerryLink/dsh-power-ticket-check.git)
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # npm channel (published releases; currently 0.2.12)
+   # npm channel (npm release lag: registry latest=0.2.13 (as of 2026-12-14); local version 0.2.19 is published as a GitHub Release, npm channel follow-up pending)
    dsh plugin --profile <name> add dsh-power-ticket-check
    # tarball channel: pnpm pack in this repo, then
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz

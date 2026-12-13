@@ -63,7 +63,7 @@ Las comprobaciones que no pudieron ejecutarse se listan en `skipped` con su moti
    ```sh
    # canal git (última main; equivale a git+https://github.com/PerryLink/dsh-power-ticket-check.git)
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # canal npm (versiones publicadas; actualmente 0.2.12)
+   # canal npm (retraso de publicación en npm: latest del registry=0.2.13 (a 2026-12-14); la versión local 0.2.19 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
    dsh plugin --profile <name> add dsh-power-ticket-check
    # canal tarball: pnpm pack en este repositorio y luego
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz
