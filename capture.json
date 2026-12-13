@@ -16,5 +16,45 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:25:31.449Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-power-ticket-check-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-p/toolview-power-ticket-check-20261213/session.v4.jsonl",
+      "tool": "power_ticket_check",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-p/spec-dsh-power-ticket-check.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-p/scripts/capture-real-v4.mjs <token-url-file> toolview-power-ticket-check-20261213 power_ticket_check docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"power_ticket_check\"]",
+        "card_state_ok": "[data-tool=\"power_ticket_check\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"power_ticket_check\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"power_ticket_check\"] card",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+        "card innerText contains \"power_ticket_check\" and the sample ticket (工作票编号 DL-2026-0001, 工作地点 35kV 某某变电站)",
+        "output section is the tool's real render() text, starting with \"# dsh-power-ticket-check 检查结果\"",
+        "output contains \"统计：错误 1 · 提示 1 · 参考 0\", \"## 差异明细\", \"### error（1 条）\"",
+        "output contains \"`PT-006` … 未出现 5 项：停电、验电、装设接地线、悬挂标示牌、装设遮栏\", the PT-007 warning, and the 未执行的检查 section naming PT-001/PT-004",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "d92d71b228f5804eace7ce05e087db40ea7e846c92ee8e387ba2369cca86e90f",
+      "image_bytes": 119421,
+      "alt": "dsh-power-ticket-check real tool-result card: the power_ticket_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the power_ticket_check tool result from a fixture session built with the plugin's real output on samples/quickstart/input/PT-001-unsafe.json (1 error: PT-006 safety measures missing 5 items; 1 warning: PT-007 permit text missing 4 items; 5 checks skipped with reasons). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png"
 }

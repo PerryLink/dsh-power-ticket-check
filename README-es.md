@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-light.webp" width="100%" alt="dsh-power-ticket-check: a la izquierda el nombre del plugin y sus frases de valor; a la derecha un permiso de trabajo con una línea de tiempo vertical (emisión 2026-03-14 16:00 → autorización 2026-03-15 08:30 → cierre 2026-03-15 17:00), cinco medidas de seguridad con la placa de señalización y la barrera ausentes, las filas PT-006 error y PT-007 warn, PT-003 ejecutada sin diferencias, y PT-001/002/005 en skipped porque las listas de la institución vienen vacías; la franja del informe indica 2 diferencias y 5 en skipped, el veredicto queda en el revisor">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-power-ticket-check: la llamada power_ticket_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>power_ticket_check</code> — el permiso de trabajo de muestra <code>samples/quickstart/input/PT-001-unsafe.json</code> (campo → valor) como entrada y el informe Markdown real de la herramienta como salida (totales: 1 error · 1 aviso · 0 info; PT-006 faltan 5 medidas de seguridad, PT-007 faltan 4 elementos en el texto del permiso; PT-001/002/004/005/003 figuran como no ejecutadas con su motivo). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-power-ticket-check
+
+Versión actual `0.2.19`.
 
 **Entregue un permiso de trabajo eléctrico y reciba una lista de qué columna falta, qué es lo que falta y cómo completarlo: el veredicto de cumplimiento sigue siendo del revisor.**
 
@@ -393,6 +394,8 @@ El plugin es **de forma de datos**: el paquete de reglas declara cada comprobaci
 node samples/quickstart/run.mjs --json
 # => {"tool":"power_ticket_check","issueCount":2,"summary":{"error":1,"warn":1,"info":0},"skippedCount":5}
 ```
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Las imágenes del README las genera programáticamente [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para el banner hero, SVG escrito a mano para el diagrama de estructura) y el script puede reejecutarse; el flujo antiguo de una sola piel y las imágenes de demostración se conservan en `docs/assets/` para enlaces externos, mientras que el README solo referencia el nuevo hero y el diagrama de estructura flow-v5, cada uno en claro y oscuro.
 

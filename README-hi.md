@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-en-light.webp" width="100%" alt="dsh-power-ticket-check: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर एक कार्य-टिकट जिसमें ऊर्ध्वाधर समय-रेखा है (जारी 2026-03-14 16:00 → अनुमति 2026-03-15 08:30 → समापन 2026-03-15 17:00), पाँच सुरक्षा उपायों में साइन बोर्ड और बैरियर अनुपस्थित, PT-006 error और PT-007 warn पंक्तियाँ, PT-003 बिना अंतर के चली, तथा PT-001/002/005 skipped क्योंकि संस्था की सूचियाँ खाली आती हैं; रिपोर्ट पट्टी में 2 अंतर और 5 skipped, निर्णय समीक्षक के पास">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png" width="100%" alt="dsh-power-ticket-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में power_ticket_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>power_ticket_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना कार्य-अनुमति <code>samples/quickstart/input/PT-001-unsafe.json</code> (फ़ील्ड → मान) और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (कुल: 1 त्रुटि · 1 चेतावनी · 0 सूचना; PT-006 में 5 सुरक्षा-उपाय नहीं, PT-007 में अनुमति-संबंधी टेक्स्ट के 4 अंश नहीं; PT-001/002/004/005/003 कारण सहित "नहीं चला" में)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-power-ticket-check
+
+वर्तमान संस्करण `0.2.19`।
 
 **एक बिजली कार्य-टिकट दीजिए और वापस पाइए कि कौन-सा कॉलम अधूरा है, क्या छूट रहा है और उसे कैसे पूरा करना है — अनुपालन का अंतिम निर्णय समीक्षक के पास ही रहता है।**
 
@@ -393,6 +394,8 @@ pnpm pack                                           # प्रकाशित t
 node samples/quickstart/run.mjs --json
 # => {"tool":"power_ticket_check","issueCount":2,"summary":{"error":1,"warn":1,"info":0},"skippedCount":5}
 ```
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशिक रूप से बनती हैं (hero बैनर के लिए Pillow, संरचना चित्र के लिए हाथ से लिखा SVG) और स्क्रिप्ट दोबारा चलाई जा सकती है; पुराना एक-रूप प्रवाह और डेमो छवियाँ बाहरी लिंक के लिए `docs/assets/` में रहती हैं, जबकि README केवल नए hero और flow-v5 संरचना चित्रों का संदर्भ देता है, दोनों हल्के और गहरे रूप में।
 

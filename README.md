@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-hero-zh-light.webp" width="100%" alt="dsh-power-ticket-check 配图：左列是插件名与价值句；右侧是一张工作票——签发 2026-03-14 16:00 → 许可 2026-03-15 08:30 → 终结 2026-03-15 17:00 的竖向时间轴、五项安全技术措施中缺悬挂标示牌与装设遮栏、PT-006 error 与 PT-007 warn 两行结果、PT-003 已执行未见差异与 PT-001/002/005 清单为空一并计入 skipped；底部报告行：2 条差异、5 条 skipped，结论留给审核人">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png" width="100%" alt="dsh-power-ticket-check 真实工具结果卡片：DeepSeek Harness Web UI 中 power_ticket_check 工具调用展开后的输入参数与真实输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>power_ticket_check</code> 工具结果的真实渲染——输入是 <code>samples/quickstart/input/PT-001-unsafe.json</code> 的样例工作票（栏目名 → 取值），输出是工具真实返回的 Markdown 核对报告（统计：错误 1 · 提示 1 · 参考 0；PT-006 安全措施缺 5 项、PT-007 许可相关文本缺 4 项；PT-001/002/004/005/003 因规则库与材料限制列入未执行并写明原因）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-power-ticket-check
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **把一份电力工作票交进来，拿回一份「哪一栏、差什么、怎么补」的清单——合规结论始终留给审核人。**
 
@@ -361,6 +360,8 @@ pnpm pack                                           # 发布 tarball
 node samples/quickstart/run.mjs --json
 # => {"tool":"power_ticket_check","issueCount":2,"summary":{"error":1,"warn":1,"info":0},"skippedCount":5}
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画、结构图用手写 SVG 画——可重复执行；旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero 与 flow-v5 结构图（各含深浅双版）。
 
