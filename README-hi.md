@@ -51,9 +51,9 @@ dsh plugin --profile <name> add dsh-power-ticket-check
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="dsh-power-ticket-check की संरचना: एक कार्य-टिकट तीन साक्ष्य-पट्टियों में विभाजित — संस्था की सूचियाँ, समय-क्रम (जारी → अनुमति → समापन, विस्तार वैकल्पिक) और पाठ (उपाय तथा औपचारिकता शब्द); सात नियम वहीं चिह्नित हैं जहाँ वे पढ़ते हैं। दो चैनल बाहर जाते हैं — issues[] गंभीरता के साथ और skipped[] कारण के साथ — और समीक्षक तक पहुँचते हैं; दाईं ओर प्रभाव-स्तर GB 26860—2011 के अध्याय के अनुसार गंभीरता की सीमा तय करता है">
 </picture>
 
-![dsh-power-ticket-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
+![dsh-power-ticket-check का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 

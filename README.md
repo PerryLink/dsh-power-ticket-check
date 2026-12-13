@@ -7,7 +7,7 @@
 
 # dsh-power-ticket-check
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **把一份电力工作票交进来，拿回一份「哪一栏、差什么、怎么补」的清单——合规结论始终留给审核人。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-power-ticket-check
 
 ## 它是什么
 
-![dsh-power-ticket-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
+![dsh-power-ticket-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-power-ticket-check` 读取一份 **电力工作票**——以票面栏目名为键、栏目取值为值的平铺映射，外加票上列出的人员角色——按一张票面能被要求到的范围核对：本机构配置的 `requiredFields` 各栏是否填写、工作票种类是否在本机构列出的票种之内、签发时间 → 许可时间 → 终结时间 的顺序是否物理上成立、延期时间是否把结束时间向后推且不早于许可时间、本机构配置为须分设的角色是否由不同人员担任，以及安全措施与许可文本是否写到规则库要求核对的安全技术措施五项与许可手续三项关键词。
 

@@ -51,9 +51,9 @@ As verificações que não puderam ser executadas são listadas em `skipped` com
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-power-ticket-check: uma permissão de trabalho dividida em três faixas de evidência — listas da instituição, cronologia (emissão → autorização → encerramento, prorrogação opcional) e texto (termos de medidas e de trâmites); as sete regras são etiquetadas onde leem. Dois canais saem do quadro — issues[] com gravidade e skipped[] com motivo — e chegam ao revisor; uma escala de vigência à direita limita a gravidade pelo capítulo da GB 26860—2011">
 </picture>
 
-![dsh-power-ticket-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
+![dsh-power-ticket-check: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 

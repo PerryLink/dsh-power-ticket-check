@@ -7,7 +7,7 @@
 
 # dsh-power-ticket-check
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Hand it one power work ticket and get back a list of which column is short, what is missing, and how to fix it — the compliance verdict stays with the reviewer.**
 
@@ -121,9 +121,9 @@ Search for the "Safety Compliance Suite" pack in WorkBuddy / Coze (this check is
 
 ### Examples
 
-![dsh-power-ticket-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
+![dsh-power-ticket-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-power-ticket-check/main/docs/assets/dsh-power-ticket-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one. The first block is the detailed walkthrough, the table after it holds the short cases.
 
