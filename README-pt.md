@@ -17,7 +17,7 @@ Um plugin de verificação baseado em dados para o DeepSeek Harness: lê uma **p
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-power-ticket-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-power-ticket-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-power-ticket-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-power-ticket-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -153,7 +153,7 @@ Saída:
 | Você pergunta | O que responde |
 |---|---|
 | Tal como vem, aprova todas as permissões que lhe passo — por quê? | Porque a `PT-001` se reporta em `skipped`, não como aprovada. A sua lista `requiredFields` vem vazia, pelo que a regra não pode ser executada; preencha-a com as colunas que o seu próprio formulário exige. Mesmo configurada, a `PT-001` verifica que a coluna está preenchida, não que o valor esteja correto, e o seu nível é `info`. |
-| A permissão é de primeira classe mas a natureza do trabalho menciona trabalho em tensão — essa contradição é reportada? | Não. A `PT-002` reporta apenas duas coisas: que o tipo de permissão falte, ou que não esteja entre os tipos que a sua implantação declara. A sua lista `ticketKinds` vem vazia e a regra reporta-se então em `skipped`, tal como a `PT-005` quando a lista `exclusiveRolePairs` está vazia; o plugin não decide que tipo de permissão um trabalho precisa. Depois de preencher essas listas, configure a `PT-005` com o par titular da autorização e responsável pelo trabalho para que a mesma pessoa nas duas colunas seja reportada. Nenhuma das regras julga a qualificação de ninguém nem se acumular funções foi aprovado. |
+| A permissão é de primeira classe mas a natureza do trabalho menciona trabalho em tensão — essa contradição é reportada? | Sim, quando há um conflito claro de palavras-chave. A `PT-002` reporta três casos: que o tipo de permissão falte, que não esteja na lista configurada, ou (com `ticketKinds` configurado) que a tarefa contenha palavras-chave de outro tipo e nenhuma do seu (`kindRules` já vem configurado segundo 5.2.x e pode ser ajustado). O terceiro caso é apenas uma indicação para revisão humana; o plugin não decide que tipo de permissão um trabalho precisa. Com `ticketKinds` vazio a regra continua a reportar-se em `skipped`. Depois de configurar, também pode configurar os pares da `PT-005`; nenhuma das regras julga a qualificação de ninguém nem se acumular funções foi aprovado. |
 | A hora de autorização está escrita antes da hora de emissão, e ainda há uma coluna de tempo que não é analisável. | A `PT-003` reporta ambas: autorização anterior à emissão, encerramento anterior à autorização, e qualquer coluna ilegível como data-hora não analisável, esperando uma forma como `2026-03-15 08:30`. Ambas as pontas são convertidas num contagem absoluta de minutos, pelo que uma permissão que atravessa a meia-noite é comparada corretamente. Se a hora de emissão ou a de autorização não puderem ser lidas de todo, a regra reporta-se em `skipped`, porque a verificação da ordem não pode ser estabelecida. Nunca verifica se o trabalho seguiu realmente a permissão, e o limite opcional de intervalo ou de duração é configurado por si. |
 | A hora de prorrogação é anterior ao fim planeado, pelo que a prorrogação encurta o trabalho em vez de o prolongar. | A `PT-004` reporta-o, e também reporta uma prorrogação anterior à hora de autorização. A norma não fixa qualquer teto para quanto ou quantas vezes uma permissão pode ser prorrogada, pelo que a regra não leva limite quantitativo nem verifica se os trâmites de prorrogação foram cumpridos. |
 | A coluna de medidas de segurança está preenchida, mas menciona apenas corte de energia e verificação de ausência de tensão. | A `PT-006` reporta os termos em falta, um a um. É a única regra de nível `error` aqui, porque a sua cláusula 6.1.1 está no capítulo obrigatório, e verifica que as cinco medidas estão escritas na permissão, não que coincidam com o local ou tenham sido executadas. Se não encontrar nenhuma coluna de medidas legível, reporta-se em `skipped`. |
@@ -175,6 +175,7 @@ Parâmetros de regra que vale a pena conhecer:
 
 - `PT-001` `requiredFields` — as colunas que devem estar preenchidas, com os nomes de coluna do próprio material; vazio desativa a verificação.
 - `PT-002` `ticketKinds` — os seus tipos de permissão, com os nomes do próprio material; também podem ser passados em cada chamada.
+- `PT-002` `kindRules` — mapa tipo de permissão → palavras-chave da natureza do trabalho, incluído de fábrica segundo 5.2.x; só avisa quando `ticketKinds` está configurado, a tarefa contém palavras-chave de outro tipo e nenhuma do seu, não lê outras colunas e não decide que tipo de permissão o trabalho precisa.
 - `PT-003` `minMinutesBeforeWork` — o intervalo mínimo que exige entre emissão e autorização; `0` desativa a comparação de intervalo.
 - `PT-003` `maxDurationHours` — a duração máxima de uma permissão; `0` desativa a verificação de duração.
 - `PT-005` `exclusiveRolePairs` — pares que não podem ser a mesma pessoa, escritos como os dois nomes de coluna do material unidos por `|`.
@@ -348,7 +349,7 @@ A ferramenta funciona tanto em `native` como em `ptc`; para verificação em lot
 
 | Superfície | Estado |
 |---|---|
-| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.3.0` e o host aplica-o desde 0.2.1 |
+| Harness | Intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceitar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` e o host aplica-o desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamada ao modelo) |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para um mês de permissões use `ptc` |

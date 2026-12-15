@@ -17,7 +17,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-power-ticket-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-power-ticket-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-power-ticket-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-power-ticket-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -153,7 +153,7 @@ Output:
 | You ask | What it answers |
 |---|---|
 | Out of the box it passes every ticket I run through it — why? | Because `PT-001` reports itself in `skipped`, not as a pass. Its `requiredFields` list ships empty, so the rule cannot run; fill it with the columns your own form requires. Even when configured, `PT-001` checks that a column is filled, not that the value in it is correct, and it sits at `info`. |
-| The ticket is an electrical first-kind work ticket but the work nature mentions live-line work — is that a contradiction it reports? | No. `PT-002` reports only two things: that the ticket kind is missing, or that it is not among the kinds your deployment lists. Its `ticketKinds` list ships empty and the rule then reports itself in `skipped`, exactly as `PT-005` does when its `exclusiveRolePairs` list is empty; the plugin does not decide which kind of ticket a job needs. Once you fill those lists, configure `PT-005` with the pair of permit holder and work supervisor to have the same person in both columns reported. Neither rule judges anyone's qualification or whether holding two roles was approved. |
+| The ticket is an electrical first-kind work ticket but the work nature mentions live-line work — is that a contradiction it reports? | It reports a clear keyword conflict. `PT-002` reports three things: the ticket kind is missing, the kind is not among the kinds your deployment lists, or (once `ticketKinds` is configured) the task contains another kind's keywords and none of this kind's own keywords (`kindRules` ships populated from 5.2.x and can be adjusted). The third case is only a prompt for human review; the plugin does not decide which kind of ticket a job needs. With `ticketKinds` empty the rule still reports itself in `skipped`. Once configured, you can also set `PT-005`'s role pairs to report the same person holding both columns; neither rule judges anyone's qualification or whether holding two roles was approved. |
 | The permit time is written earlier than the issue time, and one time column will not parse. | `PT-003` reports both: permit time earlier than issue time, termination time earlier than permit time, and any unreadable column as unparseable as a date-time, expecting a form such as `2026-03-15 08:30`. Both ends are converted to an absolute minute count, so a ticket spanning midnight compares correctly. If the issue time or the permit time cannot be read at all, the rule reports itself in `skipped`, because the order check cannot be established. It never checks whether the work actually followed the ticket, and an optional interval or duration limit is yours to configure. |
 | The extension time is earlier than the planned end, so the extension shortens the job rather than lengthening it. | `PT-004` reports it, and also reports an extension time earlier than the permit time. The standard sets no ceiling on how long or how often a ticket may be extended, so the rule carries no quantitative limit and does not check whether the extension formalities were completed. |
 | The safety-measure column is filled in but mentions only power-off and voltage testing. | `PT-006` reports the missing terms one by one. It is the only rule here at `error`, because its clause 6.1.1 sits in the mandatory chapter, and it checks that the five measures are written on the ticket, not that they match the site or were carried out. If no readable measure column is found it reports itself in `skipped`. |
@@ -175,6 +175,7 @@ Rule-level parameters worth knowing:
 
 - `PT-001` `requiredFields` — the columns that must be filled, using the material's own column names; empty disables the check.
 - `PT-002` `ticketKinds` — your ticket kinds, using the material's own names (the standard Chinese names are shown in the fenced example below); it can also be passed per call.
+- `PT-002` `kindRules` — ticket kind → work-nature keyword mapping, shipped populated from 5.2.x; it only prompts for review when `ticketKinds` is configured, the task text matches another kind's keywords and none of its own keywords, does not scan other columns, and never decides which ticket kind a job needs.
 - `PT-003` `minMinutesBeforeWork` — the least interval you require between issue and permit; `0` disables the interval comparison.
 - `PT-003` `maxDurationHours` — the longest a single ticket may run; `0` disables the duration check.
 - `PT-005` `exclusiveRolePairs` — pairs that must not be the same person, written as the two material column names joined by `|` (see the fenced example below).
@@ -348,7 +349,7 @@ The tool runs in both `native` and `ptc`; for batch checking (for example a mont
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a month of tickets use `ptc` |

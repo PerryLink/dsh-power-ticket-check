@@ -318,6 +318,27 @@ describe('skipped reporting', () => {
     expect(entries[0]?.reason).toContain('禁用')
     expect(entries[0]?.reason).toContain('本机构工作票细则')
   })
+
+  it('does not execute disabled or unselected rules', async () => {
+    const ruleset = await loadPack()
+    const material = JSON.stringify({ 签发时间: '2026-03-15 10:00', 许可时间: '2026-03-14 08:00' })
+    const disabled = runCheck(parseMaterial(material, 'inline'), ruleset, runOptions({ disabledRules: ['PT-003'] }))
+    expect(issuesOf(disabled, 'PT-003')).toHaveLength(0)
+    const selected = runCheck(parseMaterial(material, 'inline'), ruleset, runOptions({ onlyRules: ['PT-001'] }))
+    expect(selected.issues).toHaveLength(0)
+  })
+
+  it('does not list an executed-clean rule as skipped', async () => {
+    const ruleset = await loadPack()
+    const material = JSON.stringify({
+      签发时间: '2026-03-15 10:00',
+      许可时间: '2026-03-14 08:00',
+      终结时间: '2026-03-15 12:00',
+      安全措施: '停电 验电 装设接地线 悬挂标示牌 装设遮栏',
+    })
+    const report = runCheck(parseMaterial(material, 'inline'), ruleset, runOptions())
+    expect(report.skipped.find((entry) => entry.rule === 'PT-006')).toBeUndefined()
+  })
 })
 
 describe('report rendering', () => {

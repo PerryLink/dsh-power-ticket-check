@@ -123,14 +123,54 @@ function checkTicketKind(context: RuleContext): void {
     )
     return
   }
-  if (kinds.includes(context.input.kind.trim())) return
-  context.add(
-    ruleId,
-    { column: '工作票种类' },
-    `工作票种类「${context.input.kind}」不在本机构配置的票种内（${kinds.join(' / ')}）`,
-    `工作票种类应为 ${kinds.join(' / ')} 之一`,
-    '核对票种是否与本机构所用规程一致；本条不判断该作业应使用哪一种票',
-  )
+  if (!kinds.includes(context.input.kind.trim())) {
+    context.add(
+      ruleId,
+      { column: '工作票种类' },
+      `工作票种类「${context.input.kind}」不在本机构配置的票种内（${kinds.join(' / ')}）`,
+      `工作票种类应为 ${kinds.join(' / ')} 之一`,
+      '核对票种是否与本机构所用规程一致；本条不判断该作业应使用哪一种票',
+    )
+    return
+  }
+
+  // kindRules turns a work-nature keyword into the ticket kind the regulation
+  // names (5.2.1-5.2.4). Only report a clear conflict: the task matches another
+  // kind's keyword and none of this kind's own keywords.
+  const rawKindRules = rule.params.kindRules
+  const kindRules = Array.isArray(rawKindRules)
+    ? rawKindRules.flatMap((entry) => {
+        if (typeof entry !== 'object' || entry === null) return []
+        const record = entry as Record<string, unknown>
+        const kind = typeof record.kind === 'string' ? record.kind.trim() : ''
+        const keywords = Array.isArray(record.keywords)
+          ? record.keywords.filter((keyword): keyword is string => typeof keyword === 'string' && keyword.trim() !== '')
+          : []
+        return kind === '' || keywords.length === 0 ? [] : [{ kind, keywords }]
+      })
+    : []
+  const trimmedKind = context.input.kind.trim()
+  const matchesKind = (candidate: string): boolean =>
+    candidate === trimmedKind || candidate.endsWith(trimmedKind) || trimmedKind.endsWith(candidate)
+  const ownRule = kindRules.find((entry) => matchesKind(entry.kind))
+  const task = (context.input.task ?? '').trim()
+  if (ownRule !== undefined && task !== '') {
+    const ownHit = ownRule.keywords.some((keyword) => task.includes(keyword))
+    const conflicts = kindRules
+      .filter((entry) => entry !== ownRule)
+      .map((entry) => ({ entry, matched: entry.keywords.filter((keyword) => task.includes(keyword)) }))
+      .filter((item) => item.matched.length > 0)
+    if (!ownHit && conflicts.length > 0) {
+      const detail = conflicts.map((item) => `「${item.entry.kind}」的 ${item.matched.join('、')}`).join('；')
+      context.add(
+        ruleId,
+        { column: '工作票种类' },
+        `工作票种类为「${trimmedKind}」，但工作任务出现 ${detail} 关键词`,
+        '工作票种类应与工作性质相符；本插件只提示票种与关键词明显冲突，不判断该作业应使用哪一种票',
+        '人工核对工作性质与票种是否相符；若关键词来自其他票种的作业内容，应改填相应票种',
+      )
+    }
+  }
 }
 
 /** PT-003 — the steps happened in an order that is physically possible. */
@@ -371,14 +411,14 @@ function checkPermitFormalities(context: RuleContext): void {
   )
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkRequiredFields,
-  checkTicketKind,
-  checkChronology,
-  checkExtension,
-  checkRoleSeparation,
-  checkTechnicalMeasures,
-  checkPermitFormalities,
+const CHECKERS: readonly { id: string; run: (context: RuleContext) => void }[] = [
+  { id: 'PT-001', run: checkRequiredFields },
+  { id: 'PT-002', run: checkTicketKind },
+  { id: 'PT-003', run: checkChronology },
+  { id: 'PT-004', run: checkExtension },
+  { id: 'PT-005', run: checkRoleSeparation },
+  { id: 'PT-006', run: checkTechnicalMeasures },
+  { id: 'PT-007', run: checkPermitFormalities },
 ]
 
 /**
@@ -408,7 +448,10 @@ export function runCheck(input: TicketInput, ruleset: Ruleset, options: CheckOpt
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  for (const checker of CHECKERS) {
+    if (disabled.has(checker.id) || (only.size > 0 && !only.has(checker.id))) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -418,11 +461,6 @@ export function runCheck(input: TicketInput, ruleset: Ruleset, options: CheckOpt
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))

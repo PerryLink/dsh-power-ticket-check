@@ -17,7 +17,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-power-ticket-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-power-ticket-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-power-ticket-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-power-ticket-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -153,7 +153,7 @@ dsh plugin --profile <name> add dsh-power-ticket-check
 | 你会问 | 它怎么答 |
 |---|---|
 | 出厂状态下，随便一份工作票都能通过，为什么？ | 因为 `PT-001` 是以 `skipped` 自报，不是判定通过。它的 `requiredFields` 清单出厂为空，本条无法执行；请按本机构票面把必填栏目填进去。即便配置好后，`PT-001` 也只核对栏目是否填写，不判断填写内容是否正确，且严重级为 `info`。 |
-| 票种填的是电气第一种工作票，工作性质却写着带电作业，这种矛盾会报出吗？ | 不会。`PT-002` 只报两种情况：工作票种类没有填写，或所填种类不在本机构列出的票种之内。它的 `ticketKinds` 清单出厂为空，此时本条以 `skipped` 自报——`PT-005` 在 `exclusiveRolePairs` 清单为空时也是如此；本插件不判断该作业应当使用哪一种票。把清单填上以后，可把 `PT-005` 的角色对配成工作许可人与工作负责人，同一人同时出现在这两栏时即会报出。两条规则都不判断人员资格，也不判断兼职是否经批准。 |
+| 票种填的是电气第一种工作票，工作性质却写着带电作业，这种矛盾会报出吗？ | 会在关键词明显冲突时提示。`PT-002` 报三种情况：工作票种类未填、所填种类不在本机构列出的票种内，或 `ticketKinds` 已配置后工作内容出现其他票种的关键词而完全没有本票种关键词（`kindRules` 默认已按 5.2.x 填好，可调整）。第三种只作人工复核提示，不判断该作业应当使用哪一种票。`ticketKinds` 出厂为空时本条仍以 `skipped` 自报。把清单填上以后，也可配置 `PT-005` 的角色对，让同一人兼任两栏时被报出；两条规则都不判断人员资格或兼职是否经批准。 |
 | 许可时间写得比签发时间还早，另有一个时间栏的格式读不出来。 | `PT-003` 两种情况都会报：许可时间早于签发时间、终结时间早于许可时间，以及读不出来的栏目报为无法解析为日期时间，提示应按本机构统一写法填写，如 `2026-03-15 08:30`。它把两端都换算为绝对分钟数比较，跨天填写也算得准。若签发时间或许可时间完全读不出来，本条改为以 `skipped` 自报，因为顺序核对不成立。它不判断实际作业是否按票执行；可选的间隔与时长上限由使用方自行配置。 |
 | 延期时间早于计划结束时间，等于把工期改短了。 | `PT-004` 会报出，延期时间早于许可时间也一并报出。标准未规定延期可以延长多久、可以办几次，因此本条不带任何量化上限，也不判断延期手续是否齐备。 |
 | 安全措施栏写了内容，但只提到停电和验电。 | `PT-006` 会逐项报出缺少的三项。本条是本库唯一使用 `error` 级的规则，因为其依据 6.1.1 落在强制性章节；它只核对票面是否写到这五项，不判断措施内容是否与现场相符、是否执行到位。若找不到可读取的安全措施栏目，本条以 `skipped` 自报。 |
@@ -175,6 +175,7 @@ dsh plugin --profile <name> add dsh-power-ticket-check
 
 - `PT-001` `requiredFields` —— 必须填写的栏目，用材料自己的栏目名；留空表示不核对。
 - `PT-002` `ticketKinds` —— 你们的票种清单，例如 `[第一种工作票, 第二种工作票, 带电作业票]`；也可在单次调用里传入。
+- `PT-002` `kindRules` —— 工作票种类 → 工作性质关键词的映射，出厂按 5.2.x 填好；仅在 `ticketKinds` 已配置、工作任务文本命中其他票种关键词且完全未命中本票种关键词时提示复核，不扫描其他栏目，也不判断该作业应使用哪种票。
 - `PT-003` `minMinutesBeforeWork` —— 签发与许可之间至少要求的间隔分钟数；`0` 关闭间隔比较。
 - `PT-003` `maxDurationHours` —— 单张票允许的最长时长；`0` 关闭时长检查。
 - `PT-005` `exclusiveRolePairs` —— 不得由同一人担任的角色对，写法如 `['工作票签发人|工作许可人']`。
@@ -314,7 +315,7 @@ profile patch 覆盖示例：
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。已声明 `engines.dsh`：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.3.0` |
+| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。已声明 `engines.dsh`：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量核对（例如一个月的票）建议 `ptc`，schema 成本只付一次 |

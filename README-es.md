@@ -17,7 +17,7 @@ Un plugin de comprobación basado en datos para DeepSeek Harness: lee un **permi
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-power-ticket-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-power-ticket-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-power-ticket-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-power-ticket-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -153,7 +153,7 @@ Salida:
 | Usted pregunta | Qué responde |
 |---|---|
 | Tal como viene, aprueba todos los permisos que le paso, ¿por qué? | Porque `PT-001` se declara en `skipped`, no como aprobado. Su lista `requiredFields` viene vacía, así que la regla no puede ejecutarse; rellénela con las columnas que exige su propio formulario. Aun configurada, `PT-001` comprueba que la columna esté rellena, no que el valor sea correcto, y su nivel es `info`. |
-| El permiso es un permiso de primera clase pero la naturaleza del trabajo menciona trabajo con tensión, ¿se informa de esa contradicción? | No. `PT-002` informa solo de dos cosas: que falte el tipo de permiso, o que no esté entre los tipos que declara su implantación. Su lista `ticketKinds` viene vacía y entonces la regla se declara en `skipped`, igual que `PT-005` cuando su lista `exclusiveRolePairs` está vacía; el plugin no decide qué tipo de permiso necesita un trabajo. Una vez rellene esas listas, configure `PT-005` con el par titular de la autorización y responsable del trabajo para que se informe de la misma persona en ambas columnas. Ninguna de las dos reglas juzga la cualificación de nadie ni si se aprobó desempeñar dos roles. |
+| El permiso es un permiso de primera clase pero la naturaleza del trabajo menciona trabajo con tensión, ¿se informa de esa contradicción? | Sí, cuando hay un conflicto claro de palabras clave. `PT-002` informa de tres casos: que falte el tipo de permiso, que no esté en la lista configurada, o (con `ticketKinds` configurado) que la tarea contenga palabras clave de otro tipo y ninguna del suyo (`kindRules` ya viene configurado según 5.2.x y se puede ajustar). El tercer caso solo es una indicación para revisión humana; el plugin no decide qué tipo de permiso necesita un trabajo. Con `ticketKinds` vacío la regla sigue declarándose en `skipped`. Una vez configurado, también puede configurar los pares de `PT-005`; ninguna de las dos reglas juzga la cualificación de nadie ni si se aprobó desempeñar dos roles. |
 | La hora de autorización figura antes de la hora de emisión, y además una columna de tiempo no se puede analizar. | `PT-003` informa de ambas cosas: autorización anterior a la emisión, cierre anterior a la autorización, y cualquier columna ilegible como fecha-hora no analizable, esperando una forma como `2026-03-15 08:30`. Ambos extremos se convierten a un recuento absoluto de minutos, así que un permiso que cruza la medianoche se compara bien. Si la hora de emisión o la de autorización no se pueden leer en absoluto, la regla se declara en `skipped`, porque la comprobación del orden no puede establecerse. Nunca comprueba si el trabajo siguió realmente el permiso, y el límite opcional de intervalo o de duración lo configura usted. |
 | La hora de prórroga es anterior al final previsto, así que la prórroga acorta el trabajo en vez de alargarlo. | `PT-004` lo informa, y también informa de una prórroga anterior a la hora de autorización. La norma no fija ningún tope a cuánto ni a cuántas veces puede prorrogarse un permiso, así que la regla no lleva límite cuantitativo ni comprueba si se completaron los trámites de prórroga. |
 | La columna de medidas de seguridad está rellena, pero solo menciona corte de corriente y verificación de ausencia de tensión. | `PT-006` informa de los términos que faltan, uno por uno. Es la única regla de nivel `error` aquí, porque su cláusula 6.1.1 está en el capítulo obligatorio, y comprueba que las cinco medidas estén escritas en el permiso, no que coincidan con el lugar ni que se hayan ejecutado. Si no encuentra ninguna columna de medidas legible, se declara en `skipped`. |
@@ -175,6 +175,7 @@ Parámetros de regla que conviene conocer:
 
 - `PT-001` `requiredFields` — las columnas que deben estar rellenas, con los nombres de columna del propio material; vacío desactiva la comprobación.
 - `PT-002` `ticketKinds` — sus tipos de permiso, con los nombres del propio material; también puede pasarse en cada llamada.
+- `PT-002` `kindRules` — mapa tipo de permiso → palabras clave de la naturaleza del trabajo, incluido de fábrica según 5.2.x; solo avisa cuando `ticketKinds` está configurado, la tarea contiene palabras clave de otro tipo y ninguna del suyo, no revisa otras columnas y no decide qué tipo de permiso necesita el trabajo.
 - `PT-003` `minMinutesBeforeWork` — el intervalo mínimo que exige entre emisión y autorización; `0` desactiva la comparación de intervalo.
 - `PT-003` `maxDurationHours` — la duración máxima de un permiso; `0` desactiva la comprobación de duración.
 - `PT-005` `exclusiveRolePairs` — pares que no pueden ser la misma persona, escritos como los dos nombres de columna del material unidos por `|`.
@@ -348,7 +349,7 @@ La herramienta funciona tanto en `native` como en `ptc`; para comprobar en lote 
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.3.0` y el host lo aplica desde 0.2.1 |
+| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y el host lo aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un mes de permisos use `ptc` |
