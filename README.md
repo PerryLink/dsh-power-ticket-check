@@ -6,7 +6,7 @@
 
 # dsh-power-ticket-check
 
-当前版本 `0.2.19`。
+当前版本 `0.2.20`。
 
 **把一份电力工作票交进来，拿回一份「哪一栏、差什么、怎么补」的清单——合规结论始终留给审核人。**
 
@@ -63,7 +63,7 @@ dsh plugin --profile <name> add dsh-power-ticket-check
    ```sh
    # git 通道（最新 main；等价于 git+https://github.com/PerryLink/dsh-power-ticket-check.git）
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # npm 通道（npm 发布滞后：registry latest=0.2.13，截至 2026-12-14；本地版本 0.2.19 已发布 GitHub Release，待 npm 通道恢复后跟进）
+   # npm 通道（npm 发布滞后：registry latest=0.2.13，截至 2026-12-14；本地版本 0.2.20 已发布 GitHub Release，待 npm 通道恢复后跟进）
    dsh plugin --profile <name> add dsh-power-ticket-check
    # tarball 通道：本仓库 pnpm pack 后
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz

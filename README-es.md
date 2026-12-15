@@ -6,7 +6,7 @@
 
 # dsh-power-ticket-check
 
-Versión actual `0.2.19`.
+Versión actual `0.2.20`.
 
 **Entregue un permiso de trabajo eléctrico y reciba una lista de qué columna falta, qué es lo que falta y cómo completarlo: el veredicto de cumplimiento sigue siendo del revisor.**
 
@@ -63,7 +63,7 @@ Las comprobaciones que no pudieron ejecutarse se listan en `skipped` con su moti
    ```sh
    # canal git (última main; equivale a git+https://github.com/PerryLink/dsh-power-ticket-check.git)
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # canal npm (retraso de publicación en npm: latest del registry=0.2.13 (a 2026-12-14); la versión local 0.2.19 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
+   # canal npm (retraso de publicación en npm: latest del registry=0.2.13 (a 2026-12-14); la versión local 0.2.20 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
    dsh plugin --profile <name> add dsh-power-ticket-check
    # canal tarball: pnpm pack en este repositorio y luego
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.20] - 2026-12-15
+
 ### Fixed
 
 - Docs: the five-language README npm channel line no longer claims `0.2.12` was the current published version; it now states the npm release lag: registry latest=0.2.13 (as of 2026-12-14), local version 0.2.19 published as a GitHub Release, npm channel follow-up pending. No code/API change.
