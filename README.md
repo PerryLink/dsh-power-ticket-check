@@ -6,13 +6,13 @@
 
 # dsh-power-ticket-check
 
-当前版本 `0.2.20`。
+当前版本 `0.2.21`。
 
 **把一份电力工作票交进来，拿回一份「哪一栏、差什么、怎么补」的清单——合规结论始终留给审核人。**
 
 面向 DeepSeek Harness 的数据型核查插件：读取一份电力工作票（以票面栏目名为键、栏目取值为值的平铺映射），按随包的版本化规则包（PT-001..PT-007）逐条核对要素齐备性与签发 → 许可 → 终结的时间顺序，只列票面内部能逐条指认的差异，不判合规、不认定责任。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -63,7 +63,7 @@ dsh plugin --profile <name> add dsh-power-ticket-check
    ```sh
    # git 通道（最新 main；等价于 git+https://github.com/PerryLink/dsh-power-ticket-check.git）
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # npm 通道（npm 发布滞后：registry latest=0.2.13，截至 2026-12-14；本地版本 0.2.20 已发布 GitHub Release，待 npm 通道恢复后跟进）
+   # npm 通道（npm 发布滞后：registry latest=0.2.13，截至 2026-12-14；本地版本 0.2.21 已发布 GitHub Release，待 npm 通道恢复后跟进）
    dsh plugin --profile <name> add dsh-power-ticket-check
    # tarball 通道：本仓库 pnpm pack 后
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz

@@ -6,13 +6,13 @@
 
 # dsh-power-ticket-check
 
-Versión actual `0.2.20`.
+Versión actual `0.2.21`.
 
 **Entregue un permiso de trabajo eléctrico y reciba una lista de qué columna falta, qué es lo que falta y cómo completarlo: el veredicto de cumplimiento sigue siendo del revisor.**
 
 Un plugin de comprobación basado en datos para DeepSeek Harness: lee un **permiso de trabajo eléctrico** (un mapa plano de los nombres de columna del formulario a sus valores, más los roles de personal que figuran en él), aplica el paquete de reglas versionado que incluye (PT-001..PT-007) y verifica la completitud y el orden temporal emisión → autorización → cierre. Solo enumera las diferencias que puede señalar dentro del material: nunca dicta cumplimiento ni responsabilidad.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -63,7 +63,7 @@ Las comprobaciones que no pudieron ejecutarse se listan en `skipped` con su moti
    ```sh
    # canal git (última main; equivale a git+https://github.com/PerryLink/dsh-power-ticket-check.git)
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # canal npm (retraso de publicación en npm: latest del registry=0.2.13 (a 2026-12-14); la versión local 0.2.20 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
+   # canal npm (retraso de publicación en npm: latest del registry=0.2.13 (a 2026-12-14); la versión local 0.2.21 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
    dsh plugin --profile <name> add dsh-power-ticket-check
    # canal tarball: pnpm pack en este repositorio y luego
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz

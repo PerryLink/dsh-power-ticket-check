@@ -6,13 +6,13 @@
 
 # dsh-power-ticket-check
 
-वर्तमान संस्करण `0.2.20`।
+वर्तमान संस्करण `0.2.21`।
 
 **एक बिजली कार्य-टिकट दीजिए और वापस पाइए कि कौन-सा कॉलम अधूरा है, क्या छूट रहा है और उसे कैसे पूरा करना है — अनुपालन का अंतिम निर्णय समीक्षक के पास ही रहता है।**
 
 DeepSeek Harness के लिए एक डेटा-आधारित जाँच प्लगइन: यह एक **बिजली कार्य-टिकट** (टिकट के अपने कॉलम नामों से उनके मानों तक का सपाट मैप, साथ में टिकट पर लिखे कार्मिक भूमिकाएँ) पढ़ता है, अपने साथ आने वाले संस्करण-बद्ध नियम पैक (PT-001..PT-007) को लागू करता है, और पूर्णता तथा जारी → अनुमति → समापन के समय-क्रम की जाँच करता है। यह केवल वे अंतर गिनाता है जिन्हें सामग्री के भीतर इंगित किया जा सकता है — कभी अनुपालन का निर्णय नहीं, कभी दायित्व का निष्कर्ष नहीं।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -63,7 +63,7 @@ dsh plugin --profile <name> add dsh-power-ticket-check
    ```sh
    # git चैनल (नवीनतम main; git+https://github.com/PerryLink/dsh-power-ticket-check.git के बराबर)
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.13 (2026-12-14 तक); स्थानीय संस्करण 0.2.20 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
+   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.13 (2026-12-14 तक); स्थानीय संस्करण 0.2.21 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
    dsh plugin --profile <name> add dsh-power-ticket-check
    # tarball चैनल: इस रिपॉज़िटरी में pnpm pack के बाद
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz

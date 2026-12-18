@@ -6,13 +6,13 @@
 
 # dsh-power-ticket-check
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Hand it one power work ticket and get back a list of which column is short, what is missing, and how to fix it — the compliance verdict stays with the reviewer.**
 
 A data-only checker plugin for DeepSeek Harness: it reads one power work ticket (a flat mapping of the ticket's own column names to their values), applies the versioned rule pack it ships (PT-001..PT-007), and checks completeness plus the issue → permit → termination time order. It lists only the differences it can point to inside the material — never a compliance verdict, never a liability finding.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -59,7 +59,7 @@ Checks that could not run are listed in `skipped` with their reason rather than 
    ```sh
    # git channel (latest main; equivalent to git+https://github.com/PerryLink/dsh-power-ticket-check.git)
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # npm channel (npm release lag: registry latest=0.2.13 (as of 2026-12-14); local version 0.2.20 is published as a GitHub Release, npm channel follow-up pending)
+   # npm channel (npm release lag: registry latest=0.2.13 (as of 2026-12-14); local version 0.2.21 is published as a GitHub Release, npm channel follow-up pending)
    dsh plugin --profile <name> add dsh-power-ticket-check
    # tarball channel: pnpm pack in this repo, then
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz
