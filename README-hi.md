@@ -6,7 +6,7 @@
 
 # dsh-power-ticket-check
 
-वर्तमान संस्करण `0.2.22`।
+वर्तमान संस्करण `0.2.23`।
 
 **एक बिजली कार्य-टिकट दीजिए और वापस पाइए कि कौन-सा कॉलम अधूरा है, क्या छूट रहा है और उसे कैसे पूरा करना है — अनुपालन का अंतिम निर्णय समीक्षक के पास ही रहता है।**
 
@@ -63,7 +63,7 @@ dsh plugin --profile <name> add dsh-power-ticket-check
    ```sh
    # git चैनल (नवीनतम main; git+https://github.com/PerryLink/dsh-power-ticket-check.git के बराबर)
    dsh plugin --profile <name> add github:PerryLink/dsh-power-ticket-check
-   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.13 (2026-12-14 तक); स्थानीय संस्करण 0.2.22 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
+   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.13 (2026-12-14 तक); स्थानीय संस्करण 0.2.23 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
    dsh plugin --profile <name> add dsh-power-ticket-check
    # tarball चैनल: इस रिपॉज़िटरी में pnpm pack के बाद
    dsh plugin --profile <name> add ./dsh-power-ticket-check-<version>.tgz
