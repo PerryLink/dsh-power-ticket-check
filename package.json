@@ -1,6 +1,6 @@
 {
   "name": "dsh-power-ticket-check",
-  "version": "0.2.23",
+  "version": "0.2.24",
   "description": "DeepSeek Harness 电力工作票离线核对插件，依据 GB 26860—2011 校验票种、签发许可终结时序、安全技术措施与互斥角色",
   "type": "module",
   "main": "lib/index.mjs",
