@@ -1,7 +1,7 @@
 {
   "name": "dsh-power-ticket-check",
   "version": "0.2.23",
-  "description": "电力工作票要素齐备性与签发许可顺序核对（依据现行电力安全工作规程，仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 电力工作票离线核对插件，依据 GB 26860—2011 校验票种、签发许可终结时序、安全技术措施与互斥角色",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/quickstart.png",
     "docs/assets/dsh-power-ticket-check-tool-card-2026-12-13.png",
     "samples",
@@ -63,11 +64,12 @@
   },
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
     "cordis",
-    "power",
-    "ticket"
+    "power-ticket",
+    "electrical-safety",
+    "gb-26860",
+    "offline"
   ],
   "author": {
     "name": "PerryLink"
