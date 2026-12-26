@@ -28,6 +28,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线�
 dsh plugin --profile <name> add dsh-power-ticket-check
 ```
 
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/PT-001-unsafe.json`，零准备直接可测)*
+
+
 2. 在对话中试跑自带样例（`samples/quickstart/input/PT-001-unsafe.json`），或在仓库根目录执行本地脚本查看 JSON 报告：
 
 ```bash
@@ -35,6 +42,8 @@ node samples/quickstart/run.mjs --json
 ```
 
 预期输出 `{"tool":"power_ticket_check","issueCount":2,"summary":{"error":1,"warn":1,"info":0},"skippedCount":5}`。
+
+**首跑对话示例**：*「用 `power_ticket_check` 核验 `samples/quickstart/input/PT-001-unsafe.json`，检查五项强制性安全技术措施与签发/许可/终结时间顺序。」*
 
 ![快速上手运行结果截图](docs/assets/quickstart.png)
 

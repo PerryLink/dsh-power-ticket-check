@@ -28,6 +28,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline lo
 dsh plugin --profile <name> add dsh-power-ticket-check
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/PT-001-unsafe.json`)*
+
+
 2. Run the bundled sample (`samples/quickstart/input/PT-001-unsafe.json`) via chat, or execute the local verification script:
 
 ```bash
@@ -35,6 +42,8 @@ node samples/quickstart/run.mjs --json
 ```
 
 Expected output: `{"tool":"power_ticket_check","issueCount":2,"summary":{"error":1,"warn":1,"info":0},"skippedCount":5}`.
+
+**First-run chat prompt:** *"Run `power_ticket_check` on `samples/quickstart/input/PT-001-unsafe.json` to audit the five mandatory safety measures and permit chronology."*
 
 ![Quickstart verification output](docs/assets/quickstart.png)
 
