@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -46,6 +46,11 @@ node samples/quickstart/run.mjs --json
 **首跑对话示例**：*「用 `power_ticket_check` 核验 `samples/quickstart/input/PT-001-unsafe.json`，检查五项强制性安全技术措施与签发/许可/终结时间顺序。」*
 
 ![快速上手运行结果截图](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -90,7 +95,7 @@ dsh-power-ticket-check:
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
 - **包管理器**：`pnpm@11.7.0`
 - **运行平台**：Windows、macOS、Linux（纯 ESM，零运行时外部依赖）
