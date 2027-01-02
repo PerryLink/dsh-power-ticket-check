@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Power work ticket check",
-    "description": "Hand it one power work ticket and get back a list of which column is short, what is missing, and how to fix it — the compliance verdict stays with the reviewer."
+    "description": "Hand it one power work ticket and get back a list of which column is short, what is missing, and how to fix it — the compliance verdict stays with the reviewer.",
+    "detail": "docs/MARKET-en.md"
   }
 }
